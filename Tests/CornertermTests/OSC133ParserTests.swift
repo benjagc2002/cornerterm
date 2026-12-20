@@ -71,18 +71,18 @@ struct OSC133ParserTests {
 
     @Test func `parses OSC 7 working directory with percent-encoded spaces`() {
         var parser = OSC133Parser()
-        let input = "\u{1B}]7;file://MacBook.local/Users/ben/My%20Projects/cornerterm\u{07}"
+        let input = "\u{1B}]7;file://MacBook.local/Users/alice/My%20Projects/cornerterm\u{07}"
         let events = parser.feed(input)
 
-        #expect(events == [.currentDirectoryChanged(path: "/Users/ben/My Projects/cornerterm")])
+        #expect(events == [.currentDirectoryChanged(path: "/Users/alice/My Projects/cornerterm")])
     }
 
     @Test func `parses OSC 7 working directory with unencoded spaces`() {
         var parser = OSC133Parser()
-        let input = "\u{1B}]7;file://localhost/Users/ben/My Projects/cornerterm\u{07}"
+        let input = "\u{1B}]7;file://localhost/Users/alice/My Projects/cornerterm\u{07}"
         let events = parser.feed(input)
 
-        #expect(events == [.currentDirectoryChanged(path: "/Users/ben/My Projects/cornerterm")])
+        #expect(events == [.currentDirectoryChanged(path: "/Users/alice/My Projects/cornerterm")])
     }
 
     @Test func `ignores unrelated OSC codes and malformed sequences`() {

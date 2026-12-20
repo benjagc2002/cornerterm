@@ -1,8 +1,13 @@
 import SwiftUI
 
-struct ExpandedCardView: View {
+struct ExpandedCardView<TerminalContent: View>: View {
     @Bindable var state: CornertermState
-    let terminalView: CornertermTerminalView
+    let terminalContent: TerminalContent
+
+    init(state: CornertermState, @ViewBuilder terminalContent: () -> TerminalContent) {
+        self.state = state
+        self.terminalContent = terminalContent()
+    }
 
     private var statusColor: Color {
         CornertermTheme.color(for: state.runState.tone)
@@ -28,6 +33,7 @@ struct ExpandedCardView: View {
             .clipShape(
                 RoundedRectangle(cornerRadius: CornertermTheme.expandedCornerRadius, style: .continuous)
             )
+            .compositingGroup()
             .shadow(color: Color.black.opacity(0.55), radius: 22, x: 0, y: 12)
 
             if state.isSaveSheetPresented {
@@ -74,7 +80,7 @@ struct ExpandedCardView: View {
             Button {
                 state.onRequestCollapse?()
             } label: {
-                Text("header.collapse")
+                Text(state.localized("header.collapse"))
                     .font(.system(size: 12, weight: .regular))
                     .foregroundStyle(CornertermTheme.textDim)
                     .contentShape(Rectangle())
@@ -112,7 +118,7 @@ struct ExpandedCardView: View {
                     Button(role: .destructive) {
                         state.deleteSavedCommand(id: saved.id)
                     } label: {
-                        Text("chip.delete")
+                        Text(state.localized("chip.delete"))
                     }
                 }
             }
@@ -131,7 +137,7 @@ struct ExpandedCardView: View {
                     )
             }
             .buttonStyle(.plain)
-            .help(Text("chip.add_help"))
+            .help(state.localized("chip.add_help"))
         }
         .padding(.top, 2)
         .padding(.horizontal, 12)
@@ -141,7 +147,7 @@ struct ExpandedCardView: View {
     // MARK: - Terminal Body
 
     private var terminalBody: some View {
-        TerminalContainerView(terminalView: terminalView)
+        terminalContent
             .padding(.horizontal, 10)
             .padding(.vertical, 10)
             .frame(height: CornertermTheme.terminalHeight)
@@ -179,7 +185,7 @@ struct ExpandedCardView: View {
                 } label: {
                     HStack(spacing: 3) {
                         KbdBadge("⌘K")
-                        Text("hint.clear")
+                        Text(state.localized("hint.clear"))
                     }
                 }
                 .buttonStyle(.plain)
@@ -191,7 +197,7 @@ struct ExpandedCardView: View {
                 } label: {
                     HStack(spacing: 3) {
                         KbdBadge("⌘C")
-                        Text(state.showCopiedFeedback ? "hint.copied" : "hint.copy_output")
+                        Text(state.localized(state.showCopiedFeedback ? "hint.copied" : "hint.copy_output"))
                             .foregroundStyle(
                                 state.showCopiedFeedback ? CornertermTheme.statusGreen : CornertermTheme.textFooter
                             )
@@ -206,7 +212,7 @@ struct ExpandedCardView: View {
                 } label: {
                     HStack(spacing: 3) {
                         KbdBadge("⌘N")
-                        Text("hint.save_command")
+                        Text(state.localized("hint.save_command"))
                     }
                 }
                 .buttonStyle(.plain)
@@ -219,5 +225,13 @@ struct ExpandedCardView: View {
         .padding(.top, 8)
         .padding(.horizontal, 16)
         .padding(.bottom, 12)
+    }
+}
+
+extension ExpandedCardView where TerminalContent == TerminalContainerView {
+    init(state: CornertermState, terminalView: CornertermTerminalView) {
+        self.init(state: state) {
+            TerminalContainerView(terminalView: terminalView)
+        }
     }
 }

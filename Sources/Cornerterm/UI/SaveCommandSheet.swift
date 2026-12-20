@@ -17,14 +17,14 @@ struct SaveCommandSheet: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text("save_sheet.title")
+                Text(state.localized("save_sheet.title"))
                     .font(.system(size: 13.5, weight: .semibold))
                     .foregroundStyle(CornertermTheme.textPrimary)
                 Spacer()
                 Button {
                     state.cancelSaveSheet()
                 } label: {
-                    Text("esc")
+                    Text(state.localized("save_sheet.esc"))
                         .font(.system(size: 11, weight: .medium, design: .monospaced))
                         .foregroundStyle(CornertermTheme.textDim)
                 }
@@ -32,12 +32,12 @@ struct SaveCommandSheet: View {
             }
 
             VStack(alignment: .leading, spacing: 5) {
-                Text("save_sheet.label_field")
+                Text(state.localized("save_sheet.label_field"))
                     .font(.system(size: 11, weight: .medium))
                     .foregroundStyle(CornertermTheme.textDim)
 
                 TextField(
-                    String(localized: "save_sheet.label_placeholder"),
+                    state.localized("save_sheet.label_placeholder"),
                     text: $state.draftLabel
                 )
                 .textFieldStyle(.plain)
@@ -67,12 +67,12 @@ struct SaveCommandSheet: View {
             }
 
             VStack(alignment: .leading, spacing: 5) {
-                Text("save_sheet.command_field")
+                Text(state.localized("save_sheet.command_field"))
                     .font(.system(size: 11, weight: .medium))
                     .foregroundStyle(CornertermTheme.textDim)
 
                 TextField(
-                    String(localized: "save_sheet.command_placeholder"),
+                    state.localized("save_sheet.command_placeholder"),
                     text: $state.draftCommand
                 )
                 .textFieldStyle(.plain)
@@ -104,7 +104,7 @@ struct SaveCommandSheet: View {
                 Button {
                     state.cancelSaveSheet()
                 } label: {
-                    Text("save_sheet.cancel")
+                    Text(state.localized("save_sheet.cancel"))
                         .font(.system(size: 12, weight: .medium))
                         .foregroundStyle(CornertermTheme.textFooter)
                         .padding(.horizontal, 12)
@@ -118,7 +118,7 @@ struct SaveCommandSheet: View {
                 Button {
                     state.commitSaveSheet()
                 } label: {
-                    Text("save_sheet.save")
+                    Text(state.localized("save_sheet.save"))
                         .font(.system(size: 12, weight: .semibold))
                         .foregroundStyle(canSave ? CornertermTheme.statusBlue : CornertermTheme.textDim)
                         .padding(.horizontal, 14)

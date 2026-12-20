@@ -9,6 +9,19 @@ final class CornertermAppDelegate: NSObject, NSApplicationDelegate {
     private var hotkeyManager: GlobalHotkeyManager?
 
     static func main() {
+        if let snapshotPath = SnapshotCLI.parseOutputDirectory(from: CommandLine.arguments) {
+            let app = NSApplication.shared
+            app.setActivationPolicy(.prohibited)
+            do {
+                let outputURL = URL(fileURLWithPath: snapshotPath, isDirectory: true)
+                try SnapshotRenderer.renderAll(to: outputURL)
+                exit(EXIT_SUCCESS)
+            } catch {
+                fputs("Cornerterm snapshot error: \(error.localizedDescription)\n", stderr)
+                exit(EXIT_FAILURE)
+            }
+        }
+
         let app = NSApplication.shared
         app.setActivationPolicy(.accessory)
         let delegate = CornertermAppDelegate()

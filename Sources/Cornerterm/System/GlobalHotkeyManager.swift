@@ -15,8 +15,8 @@ struct HotkeyConfiguration: Sendable, Equatable {
 
 @MainActor
 final class GlobalHotkeyManager {
-    private static let logger = Logger(subsystem: "dev.cornerterm.Cornerterm", category: "Hotkey")
-    private static let signature: OSType = 0x52435244 // 'RCRD'
+    private static let logger = Logger(subsystem: "io.github.benjagc2002.cornerterm", category: "Hotkey")
+    private static let signature: OSType = 0x4354524D // 'CTRM'
 
     private var hotKeyRef: EventHotKeyRef?
     private var eventHandlerRef: EventHandlerRef?

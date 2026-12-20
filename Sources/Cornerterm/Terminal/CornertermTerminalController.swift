@@ -25,7 +25,7 @@ final class CornertermTerminalView: LocalProcessTerminalView {
 
 @MainActor
 final class CornertermTerminalController: NSObject, LocalProcessTerminalViewDelegate {
-    nonisolated private static let logger = Logger(subsystem: "dev.cornerterm.Cornerterm", category: "Terminal")
+    nonisolated private static let logger = Logger(subsystem: "io.github.benjagc2002.cornerterm", category: "Terminal")
 
     let terminalView: CornertermTerminalView
     private let shellIntegration: ShellIntegration

@@ -20,10 +20,11 @@
 "header.collapse" = "esc ▾";
 
 "save_sheet.title" = "Save command";
-"save_sheet.label_placeholder" = "Label (e.g. deploy landing)";
+"save_sheet.esc" = "esc";
+"save_sheet.label_placeholder" = "Label (e.g. build)";
 "save_sheet.label_field" = "Label";
 "save_sheet.command_field" = "Command";
-"save_sheet.command_placeholder" = "vercel --prod";
+"save_sheet.command_placeholder" = "npm run build";
 "save_sheet.cancel" = "Cancel";
 "save_sheet.save" = "Save";
 

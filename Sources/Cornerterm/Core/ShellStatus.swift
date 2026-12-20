@@ -63,19 +63,23 @@ enum StatusFormatting {
         return String(format: "%d:%02d", minutes, seconds)
     }
 
-    /// Formats a localized relative time string (e.g. "ahora", "hace 2 min").
-    static func relative(from date: Date, to now: Date) -> String {
+    /// Formats a localized relative time string (e.g. "just now", "2m ago").
+    static func relative(from date: Date, to now: Date, bundle: Bundle = .main) -> String {
         let seconds = max(0, Int(now.timeIntervalSince(date)))
         if seconds < 10 {
-            return NSLocalizedString("time.just_now", comment: "")
+            return bundle.localizedString(forKey: "time.just_now", value: nil, table: nil)
         } else if seconds < 60 {
-            return String(format: NSLocalizedString("time.seconds_ago", comment: ""), seconds)
+            let format = bundle.localizedString(forKey: "time.seconds_ago", value: nil, table: nil)
+            return String(format: format, seconds)
         } else if seconds < 3600 {
-            return String(format: NSLocalizedString("time.minutes_ago", comment: ""), seconds / 60)
+            let format = bundle.localizedString(forKey: "time.minutes_ago", value: nil, table: nil)
+            return String(format: format, seconds / 60)
         } else if seconds < 86_400 {
-            return String(format: NSLocalizedString("time.hours_ago", comment: ""), seconds / 3600)
+            let format = bundle.localizedString(forKey: "time.hours_ago", value: nil, table: nil)
+            return String(format: format, seconds / 3600)
         } else {
-            return String(format: NSLocalizedString("time.days_ago", comment: ""), seconds / 86_400)
+            let format = bundle.localizedString(forKey: "time.days_ago", value: nil, table: nil)
+            return String(format: format, seconds / 86_400)
         }
     }
 

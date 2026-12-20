@@ -2,7 +2,7 @@ import AppKit
 import SwiftUI
 
 enum CornertermTheme {
-    // Surfaces (exact values from docs/maqueta.html)
+    // Surfaces
     static let surfaceBlack = Color(hex: 0x000000)
     static let terminalBackground = Color(hex: 0x0B0D12)
     static let chipBackground = Color(hex: 0x15171E)
@@ -23,7 +23,7 @@ enum CornertermTheme {
     static let statusRed = Color(hex: 0xFF7B72)
     static let accentYellow = Color(hex: 0xF5C26B)
 
-    // Layout metrics (exact values from docs/maqueta.html)
+    // Layout metrics
     static let screenEdgeMargin: CGFloat = 18
     static let expandedWidth: CGFloat = 470
     static let expandedCornerRadius: CGFloat = 18

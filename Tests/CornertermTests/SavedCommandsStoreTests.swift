@@ -26,7 +26,7 @@ struct SavedCommandsStoreTests {
         let store = SavedCommandsStore(fileURL: url)
         let commands = [
             SavedCommand(label: "test", command: "make test"),
-            SavedCommand(label: "deploy landing", command: "npm run deploy")
+            SavedCommand(label: "deploy", command: "npm run deploy")
         ]
 
         try store.save(commands)
@@ -41,12 +41,12 @@ struct SavedCommandsStoreTests {
         defer { try? FileManager.default.removeItem(at: url.deletingLastPathComponent()) }
 
         let store = SavedCommandsStore(fileURL: url)
-        let afterFirst = try store.append(label: "  disco  ", command: "  df -h /  ")
+        let afterFirst = try store.append(label: "  disk  ", command: "  df -h /  ")
         #expect(afterFirst.count == 1)
-        #expect(afterFirst[0].label == "disco")
+        #expect(afterFirst[0].label == "disk")
         #expect(afterFirst[0].command == "df -h /")
 
-        let afterSecond = try store.append(label: "verde", command: "git status -sb")
+        let afterSecond = try store.append(label: "status", command: "git status -sb")
         #expect(afterSecond.count == 2)
         #expect(try store.load() == afterSecond)
     }
@@ -69,8 +69,8 @@ struct SavedCommandsStoreTests {
         defer { try? FileManager.default.removeItem(at: url.deletingLastPathComponent()) }
 
         let store = SavedCommandsStore(fileURL: url)
-        let first = SavedCommand(label: "uno", command: "echo 1")
-        let second = SavedCommand(label: "dos", command: "echo 2")
+        let first = SavedCommand(label: "one", command: "echo 1")
+        let second = SavedCommand(label: "two", command: "echo 2")
         try store.save([first, second])
 
         let remaining = try store.remove(id: first.id)

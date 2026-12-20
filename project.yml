@@ -1,12 +1,12 @@
 name: Cornerterm
 options:
-  bundleIdPrefix: dev.cornerterm
+  bundleIdPrefix: io.github.benjagc2002
   deploymentTarget:
     macOS: "14.0"
-  developmentLanguage: es
+  developmentLanguage: en
   knownRegions:
-    - es
     - en
+    - es
   xcodeVersion: "16.0"
 
 packages:
@@ -41,17 +41,17 @@ targets:
         CFBundleName: Cornerterm
         CFBundleShortVersionString: "1.0.0"
         CFBundleVersion: "1"
-        CFBundleDevelopmentRegion: es
+        CFBundleDevelopmentRegion: en
         CFBundleLocalizations:
-          - es
           - en
+          - es
         LSMinimumSystemVersion: "14.0"
         LSUIElement: true
         NSHighResolutionCapable: true
         NSPrincipalClass: NSApplication
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: dev.cornerterm.Cornerterm
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.benjagc2002.cornerterm
         PRODUCT_NAME: Cornerterm
         SWIFT_STRICT_CONCURRENCY: complete
 
@@ -64,7 +64,7 @@ targets:
       - target: Cornerterm
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: dev.cornerterm.CornertermTests
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.benjagc2002.cornertermTests
         PRODUCT_NAME: CornertermTests
         GENERATE_INFOPLIST_FILE: YES
         SWIFT_STRICT_CONCURRENCY: complete

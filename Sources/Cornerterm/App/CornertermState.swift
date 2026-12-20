@@ -5,7 +5,7 @@ import os
 @MainActor
 @Observable
 final class CornertermState {
-    private static let logger = Logger(subsystem: "dev.cornerterm.Cornerterm", category: "State")
+    private static let logger = Logger(subsystem: "io.github.benjagc2002.cornerterm", category: "State")
 
     var isExpanded: Bool = false
     var runState: CommandRunState = .idle
@@ -25,6 +25,7 @@ final class CornertermState {
     var now: Date = Date()
 
     @ObservationIgnored let store: SavedCommandsStore
+    @ObservationIgnored let localizationBundle: Bundle
     @ObservationIgnored var onRequestExpand: (() -> Void)?
     @ObservationIgnored var onRequestCollapse: (() -> Void)?
     @ObservationIgnored var onRunCommand: ((String) -> Void)?
@@ -35,10 +36,29 @@ final class CornertermState {
     @ObservationIgnored private var tickerTask: Task<Void, Never>?
     @ObservationIgnored private var copiedFeedbackTask: Task<Void, Never>?
 
-    init(store: SavedCommandsStore = SavedCommandsStore()) {
+    init(
+        store: SavedCommandsStore = SavedCommandsStore(),
+        currentDirectory: String = NSHomeDirectory(),
+        gitBranch: String? = nil,
+        resolveGitBranch: Bool = true,
+        loadSavedCommands: Bool = true,
+        localizationBundle: Bundle = .main
+    ) {
         self.store = store
-        self.gitBranch = GitBranchResolver.branch(forDirectory: currentDirectory)
-        reloadSavedCommands()
+        self.currentDirectory = currentDirectory
+        self.localizationBundle = localizationBundle
+        self.gitBranch = resolveGitBranch ? GitBranchResolver.branch(forDirectory: currentDirectory) : gitBranch
+        if loadSavedCommands {
+            reloadSavedCommands()
+        }
+    }
+
+    func localized(_ key: String) -> String {
+        localizationBundle.localizedString(forKey: key, value: nil, table: nil)
+    }
+
+    func localizedFormat(_ key: String, _ value: Int) -> String {
+        String(format: localized(key), value)
     }
 
     func reloadSavedCommands() {
@@ -209,18 +229,18 @@ final class CornertermState {
     var pillStatusText: String {
         switch runState {
         case .idle:
-            return NSLocalizedString("status.ready", comment: "")
+            return localized("status.ready")
         case .running(let command, let startedAt):
             let label = displayLabelForCommand(command)
             let elapsed = StatusFormatting.elapsed(from: startedAt, to: now)
             return "\(label) · \(elapsed)"
         case .succeeded(let command, let finishedAt, _):
             let label = displayLabelForCommand(command)
-            let rel = StatusFormatting.relative(from: finishedAt, to: now)
+            let rel = StatusFormatting.relative(from: finishedAt, to: now, bundle: localizationBundle)
             return "\(label) · \(rel)"
         case .failed(let command, _, let exitCode):
             let label = displayLabelForCommand(command)
-            let failedText = String(format: NSLocalizedString("status.failed_exit", comment: ""), exitCode)
+            let failedText = localizedFormat("status.failed_exit", exitCode)
             return "\(label) · \(failedText)"
         }
     }
@@ -228,15 +248,15 @@ final class CornertermState {
     var footerStatusText: String {
         switch runState {
         case .idle:
-            return String(format: NSLocalizedString("status.ready_exit", comment: ""), 0)
+            return localizedFormat("status.ready_exit", 0)
         case .running(_, let startedAt):
             let elapsed = StatusFormatting.elapsed(from: startedAt, to: now)
-            return "\(NSLocalizedString("status.running", comment: "")) · \(elapsed)"
+            return "\(localized("status.running")) · \(elapsed)"
         case .succeeded(_, _, let exitCode):
-            return String(format: NSLocalizedString("status.ready_exit", comment: ""), exitCode)
+            return localizedFormat("status.ready_exit", exitCode)
         case .failed(_, _, let exitCode):
-            let failed = NSLocalizedString("status.failed", comment: "")
-            let exit = String(format: NSLocalizedString("status.exit", comment: ""), exitCode)
+            let failed = localized("status.failed")
+            let exit = localizedFormat("status.exit", exitCode)
             return "\(failed) · \(exit)"
         }
     }

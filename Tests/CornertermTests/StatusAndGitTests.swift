@@ -27,14 +27,14 @@ struct StatusAndGitTests {
         let nested = root.appendingPathComponent("Sources/Sub", isDirectory: true)
         try FileManager.default.createDirectory(at: dotGit, withIntermediateDirectories: true)
         try FileManager.default.createDirectory(at: nested, withIntermediateDirectories: true)
-        try "ref: refs/heads/raiz-main\n".write(
+        try "ref: refs/heads/feature/demo\n".write(
             to: dotGit.appendingPathComponent("HEAD"),
             atomically: true,
             encoding: .utf8
         )
 
-        #expect(GitBranchResolver.branch(forDirectory: root.path) == "raiz-main")
-        #expect(GitBranchResolver.branch(forDirectory: nested.path) == "raiz-main")
+        #expect(GitBranchResolver.branch(forDirectory: root.path) == "feature/demo")
+        #expect(GitBranchResolver.branch(forDirectory: nested.path) == "feature/demo")
     }
 
     @Test func `shell integration prepares ZDOTDIR wrapper files`() throws {
@@ -139,5 +139,29 @@ struct StatusAndGitTests {
         #expect(state.savedCommands.count == 1)
         #expect(state.savedCommands[0].label == "pods")
         #expect(try store.load().count == 1)
+    }
+
+    @Test func `parses snapshot CLI argument`() {
+        #expect(SnapshotCLI.parseOutputDirectory(from: ["Cornerterm"]) == nil)
+        #expect(SnapshotCLI.parseOutputDirectory(from: ["Cornerterm", "-snapshot"]) == nil)
+        #expect(SnapshotCLI.parseOutputDirectory(from: ["Cornerterm", "-snapshot", "  "]) == nil)
+        #expect(SnapshotCLI.parseOutputDirectory(from: ["Cornerterm", "-snapshot", "./docs"]) == "./docs")
+    }
+
+    @Test @MainActor func `renders all documentation snapshots offscreen`() throws {
+        let dir = FileManager.default.temporaryDirectory
+            .appendingPathComponent("CornertermSnapshotTest-\(UUID().uuidString)", isDirectory: true)
+        defer { try? FileManager.default.removeItem(at: dir) }
+
+        try SnapshotRenderer.renderAll(to: dir)
+
+        let pngHeader: [UInt8] = [0x89, 0x50, 0x4E, 0x47]
+        for fileName in SnapshotRenderer.outputFileNames {
+            let fileURL = dir.appendingPathComponent(fileName)
+            #expect(FileManager.default.fileExists(atPath: fileURL.path))
+            let data = try Data(contentsOf: fileURL)
+            #expect(data.count > 100)
+            #expect(Array(data.prefix(4)) == pngHeader)
+        }
     }
 }
