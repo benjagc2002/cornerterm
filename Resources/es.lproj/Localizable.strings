@@ -1,0 +1,31 @@
+/* Cornerterm (Spanish) */
+"status.ready" = "listo";
+"status.running" = "corriendo";
+"status.failed" = "falló";
+"status.exit" = "exit %d";
+"status.failed_exit" = "falló (exit %d)";
+"status.ready_exit" = "listo · exit %d";
+
+"time.just_now" = "ahora";
+"time.seconds_ago" = "hace %d s";
+"time.minutes_ago" = "hace %d min";
+"time.hours_ago" = "hace %d h";
+"time.days_ago" = "hace %d d";
+
+"hint.clear" = "limpiar";
+"hint.copy_output" = "copiar salida";
+"hint.save_command" = "guardar comando";
+"hint.copied" = "copiado";
+
+"header.collapse" = "esc ▾";
+
+"save_sheet.title" = "Guardar comando";
+"save_sheet.label_placeholder" = "Etiqueta (ej. deploy landing)";
+"save_sheet.label_field" = "Etiqueta";
+"save_sheet.command_field" = "Comando";
+"save_sheet.command_placeholder" = "vercel --prod";
+"save_sheet.cancel" = "Cancelar";
+"save_sheet.save" = "Guardar";
+
+"chip.add_help" = "Guardar comando (⌘N)";
+"chip.delete" = "Eliminar";

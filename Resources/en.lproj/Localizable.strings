@@ -1,0 +1,31 @@
+/* Cornerterm (English) */
+"status.ready" = "ready";
+"status.running" = "running";
+"status.failed" = "failed";
+"status.exit" = "exit %d";
+"status.failed_exit" = "failed (exit %d)";
+"status.ready_exit" = "ready · exit %d";
+
+"time.just_now" = "just now";
+"time.seconds_ago" = "%ds ago";
+"time.minutes_ago" = "%dm ago";
+"time.hours_ago" = "%dh ago";
+"time.days_ago" = "%dd ago";
+
+"hint.clear" = "clear";
+"hint.copy_output" = "copy output";
+"hint.save_command" = "save command";
+"hint.copied" = "copied";
+
+"header.collapse" = "esc ▾";
+
+"save_sheet.title" = "Save command";
+"save_sheet.label_placeholder" = "Label (e.g. deploy landing)";
+"save_sheet.label_field" = "Label";
+"save_sheet.command_field" = "Command";
+"save_sheet.command_placeholder" = "vercel --prod";
+"save_sheet.cancel" = "Cancel";
+"save_sheet.save" = "Save";
+
+"chip.add_help" = "Save command (⌘N)";
+"chip.delete" = "Delete";
